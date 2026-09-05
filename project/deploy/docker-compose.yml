@@ -32,6 +32,7 @@ services:
       DATABASE_URL: mysql+pymysql://rag:${MYSQL_PASSWORD}@mysql:3306/rag_high?charset=utf8mb4
       CORS_ORIGINS: ""            # 前端与 API 同源（经 nginx），无需跨域
       DEV_MOCK_AI: "false"
+      TZ: Asia/Shanghai           # 运行监控的"每日趋势"按本地日期统计，必须设时区
     volumes:
       # uploads + chroma 向量库统一持久化
       - backend-data:/app/data
