@@ -32,3 +32,6 @@ data/
 
 # 旧仓库历史备份（仅本地保留）
 .git-rag2-history-backup/
+
+# 生产环境密钥（绝不提交）
+deploy/.env.production

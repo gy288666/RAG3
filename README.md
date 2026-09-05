@@ -5,3 +5,4 @@
 - 项目代码与详细文档：[`project/`](./project)（见 [project/README.md](./project/README.md)）
 - 技术栈：React 18 + TypeScript + Vite + TailwindCSS / FastAPI + SQLAlchemy + Chroma
 - `backend/experiment/` 内含切片与检索参数的单变量实验脚本与结果数据
+- 生产部署（云服务器 + Docker Compose + HTTPS）：见 [`project/deploy/DEPLOY.md`](./project/deploy/DEPLOY.md)
