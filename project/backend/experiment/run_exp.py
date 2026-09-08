@@ -20,7 +20,11 @@ DOCS_DIR = os.path.join(HERE, "docs")
 RESULTS_PATH = os.path.join(HERE, "results.json")
 
 ENV = dict(re.findall(r"^([A-Z_]+)=(.*)$", open(os.path.join(HERE, "..", ".env"), encoding="utf-8").read(), re.M))
-EXP_EMAIL, EXP_PASSWORD = "exp-lab@outlook.com", "ExpLab#2026"
+# 实验账号凭据从 backend/.env 读取，不再硬编码在仓库中
+EXP_EMAIL = ENV.get("EXP_EMAIL", "exp-lab@outlook.com")
+EXP_PASSWORD = ENV.get("EXP_PASSWORD", "")
+if not EXP_PASSWORD:
+    sys.exit("请在 project/backend/.env 中设置 EXP_PASSWORD（及可选 EXP_EMAIL）后重跑")
 
 client = httpx.Client(timeout=120, trust_env=False)
 
